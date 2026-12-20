@@ -1,0 +1,5 @@
+# namespace: 한 클러스터 안의 "구획". 앱은 dev 구획에 둔다.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev

@@ -1,0 +1,15 @@
+# Service: pod는 죽었다 살아나며 IP가 바뀌므로, 변하지 않는 "고정 접속 주소"를 앞에 둔다.
+# selector의 라벨이 같은 pod들에게 요청을 나눠준다.
+apiVersion: v1
+kind: Service
+metadata:
+  name: patchdam
+  namespace: dev
+spec:
+  type: ClusterIP
+  selector:
+    app: patchdam
+  ports:
+    - name: http
+      port: 80          # Service가 받는 포트
+      targetPort: 8080  # pod(컨테이너) 안의 앱 포트

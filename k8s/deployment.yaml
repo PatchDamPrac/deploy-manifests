@@ -1,0 +1,37 @@
+# Deployment: "pod를 항상 N개 유지하라"는 선언. pod가 죽으면 새로 만들어 개수를 맞춘다.
+# 이미지 태그는 커밋 SHA(불변). latest를 쓰지 않는 이유: 어떤 코드가 떠 있는지 추적할 수 있어야 한다.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patchdam
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: patchdam          # 이 라벨의 pod를 내가 관리한다 (Service의 selector와 같은 값)
+  template:
+    metadata:
+      labels:
+        app: patchdam
+    spec:
+      imagePullSecrets:
+        - name: ecr-pull     # ECR에서 이미지를 받기 위한 인증 (refresh-ecr-secret.ps1로 생성)
+      containers:
+        - name: app
+          image: 522346104319.dkr.ecr.ap-northeast-2.amazonaws.com/patchdam:ea28e83d48594d751067d47be5f3a6c3faf6f941
+          ports:
+            - containerPort: 8080
+          # readiness: 통과해야 Service가 이 pod로 트래픽을 보낸다
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          # liveness: 실패하면 컨테이너를 재시작한다
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
