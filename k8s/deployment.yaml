@@ -19,7 +19,7 @@ spec:
         - name: ecr-pull     # ECR에서 이미지를 받기 위한 인증 (refresh-ecr-secret.ps1로 생성)
       containers:
         - name: app
-          image: 522346104319.dkr.ecr.ap-northeast-2.amazonaws.com/patchdam:does-not-exist
+          image: 522346104319.dkr.ecr.ap-northeast-2.amazonaws.com/patchdam:ea28e83d48594d751067d47be5f3a6c3faf6f941
           ports:
             - containerPort: 8080
           # readiness: 통과해야 Service가 이 pod로 트래픽을 보낸다
