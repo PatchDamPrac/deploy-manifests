@@ -6,7 +6,7 @@ metadata:
   name: patchdam
   namespace: dev
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: patchdam          # 이 라벨의 pod를 내가 관리한다 (Service의 selector와 같은 값)
